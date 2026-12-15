@@ -50,7 +50,7 @@ function onPick(form: SigninForm, login: DemoLogin) {
   private form: SigninForm = { email: "", password: "", error: "", busy: false },
 )>
   <head>
-    <title>Sign in · commitvane</title>
+    <title>Sign in · Sales Forecasting</title>
     <meta name="description" content="Sales forecasting for the team">
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>
@@ -63,7 +63,7 @@ function onPick(form: SigninForm, login: DemoLogin) {
               <div class="stack is-xs">
                 <div class="signin-brand row">
                   <BrandMark />
-                  commitvane
+                  Sales Forecasting
                 </div>
                 <p class="signin-lede">The weekly call, and what the deals say.</p>
               </div>

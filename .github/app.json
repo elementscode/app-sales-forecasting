@@ -1,0 +1,82 @@
+{
+  "app": "commitvane",
+  "slug": "sales-forecasting",
+  "name": "Sales Forecasting",
+  "kind": "sales forecasting tool",
+  "lede": "An open source sales forecasting tool for a sales team, with a weekly call from each rep, a team dashboard, quotas by quarter and a week-over-week commit chart. You customize the sales forecasting tool with your AI agent as your sales team's needs change.",
+  "features": [
+    {
+      "title": "Rep forecast",
+      "text": "Each rep edits the amount, close date and category of their open deals. The category is Pipeline, Best case or Commit, and each change saves as the rep makes it."
+    },
+    {
+      "title": "Weekly call",
+      "text": "A rep submits a commit number and a best case number for the quarter. The form shows the total of the rep's deals in commit and best case, so the rep can compare the call with the deals."
+    },
+    {
+      "title": "Team dashboard",
+      "text": "A manager sees quota, closed won, commit, best case, pipeline and weighted forecast for the team, with charts of closed won against quota and commit by week."
+    },
+    {
+      "title": "Calls against deals",
+      "text": "A table compares each rep's called commit and best case with the total of their deals. A gap badge says whether the call is over, under or aligned with the deals."
+    },
+    {
+      "title": "Quotas and stages",
+      "text": "A manager sets each rep's quota for a quarter and the probability of each deal stage. The dashboard recalculates the weighted forecast from those numbers."
+    },
+    {
+      "title": "Weekly snapshot",
+      "text": "On Monday at 7am the tool records each rep's numbers for the quarter, so the commit chart has a point for every week."
+    }
+  ],
+  "shots": [
+    {
+      "key": "dashboard",
+      "label": "Dashboard",
+      "text": "The team's quota, closed won, commit, best case, pipeline and weighted numbers, with a closed won chart and a commit chart by week."
+    },
+    {
+      "key": "calls",
+      "label": "Calls",
+      "text": "Each rep's called commit and best case, the total of their deals and a badge for the gap between them."
+    },
+    {
+      "key": "by-rep",
+      "label": "By rep",
+      "text": "Quota, closed won, attainment, commit, best case, pipeline and weighted forecast for each rep and for the team."
+    },
+    {
+      "key": "my-forecast",
+      "label": "My forecast",
+      "text": "A rep's open deals, each with an amount, close date and category the rep can edit, and the form for the weekly call."
+    }
+  ],
+  "requests": [
+    "Add a Slack message to the sales channel when a rep submits their weekly call.",
+    "Let a manager add a note to a rep's call, and show the note in the calls table on the dashboard.",
+    "Send each rep an email on Monday morning with their commit number and the deals that changed since last week."
+  ],
+  "parts": [
+    {
+      "title": "Sign-in and sessions",
+      "text": "Manager and rep accounts. A rep sees only the forecast page, and a manager sees the dashboard and the quota page."
+    },
+    {
+      "title": "Channels",
+      "text": "When a rep edits a deal or submits a call, every open manager dashboard receives the change."
+    },
+    {
+      "title": "Jobs and cron",
+      "text": "A cron schedule runs a job every Monday at 7am that records the weekly snapshot."
+    },
+    {
+      "title": "RPC functions",
+      "text": "The browser calls server functions directly to save a deal, submit a call and change a quota."
+    },
+    {
+      "title": "Migrations",
+      "text": "SQL files define the tables and the sample team, and the build applies each file."
+    }
+  ]
+}

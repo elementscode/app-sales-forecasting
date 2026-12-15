@@ -1,89 +1,32 @@
-![Sales forecasts with live pipeline charts, built by Claude Code on Elements: the manager dashboard with quota, closed won, commit, best case, pipeline and weighted tiles, closed won against quota by week, and the team commit week over week against the called commit.](https://elements.dev/demos/01a0f3a0-0fbf-7be6-a019-a2b92ce0ed93/poster?v=48a3915ffb40)
+![Sales Forecasting: The team's quota, closed won, commit, best case, pipeline and weighted numbers, with a closed won chart and a commit chart by week.](.github/sales-forecasting.png)
 
-# Build your own sales forecasting app
+# Sales Forecasting
 
-This repo is a finished sales forecasting app, built by Claude Code on Elements. One command runs your own copy. Use the app as it is, or ask Claude Code for the changes you want.
+An open source sales forecasting tool for a sales team, with a weekly call from each rep, a team dashboard, quotas by quarter and a week-over-week commit chart. Use the sales forecasting tool as it is, or ask an AI agent such as Claude Code for each change your sales team needs.
 
-Reps update deals and submit weekly calls. Managers track commit, best case and weighted pipeline against quota in live charts. The [demo page](https://elements.dev/demos/01a0f3a0-0fbf-7be6-a019-a2b92ce0ed93) has the prompt that built this app. The source is MIT licensed.
+**[Run the sales forecasting tool on your machine](https://elements.dev/apps/sales-forecasting)**
 
-## Run it on your machine
+The app's code is open source and MIT licensed. You pay for the Elements tooling, and a free trial gets you started. Need help? Write to hello@elements.dev.
 
-Use a terminal or VS Code. Both end with your own copy of this app running.
+## Features
 
-### Terminal
+- **Rep forecast.** Each rep edits the amount, close date and category of their open deals. The category is Pipeline, Best case or Commit, and each change saves as the rep makes it.
+- **Weekly call.** A rep submits a commit number and a best case number for the quarter. The form shows the total of the rep's deals in commit and best case, so the rep can compare the call with the deals.
+- **Team dashboard.** A manager sees quota, closed won, commit, best case, pipeline and weighted forecast for the team, with charts of closed won against quota and commit by week.
+- **Calls against deals.** A table compares each rep's called commit and best case with the total of their deals. A gap badge says whether the call is over, under or aligned with the deals.
+- **Quotas and stages.** A manager sets each rep's quota for a quarter and the probability of each deal stage. The dashboard recalculates the weighted forecast from those numbers.
+- **Weekly snapshot.** On Monday at 7am the tool records each rep's numbers for the quarter, so the commit chart has a point for every week.
 
-Paste this into a terminal. It installs Elements, creates your copy of this app and starts it.
+## Elements
 
-macOS and Linux:
+You continue building the sales forecasting tool with your own AI agent and the Elements tooling.
 
-```bash
-curl -fsSL "https://elements.dev/install?create=commitvane&scaffold=demo-commitvane" | sh
-```
+Elements is a build server, full stack framework, Postgres database and deployment, engineered as one system. This sales forecasting tool is built with these parts of Elements:
 
-Windows, in PowerShell:
+- **Sign-in and sessions.** Manager and rep accounts. A rep sees only the forecast page, and a manager sees the dashboard and the quota page.
+- **Channels.** When a rep edits a deal or submits a call, every open manager dashboard receives the change.
+- **Jobs and cron.** A cron schedule runs a job every Monday at 7am that records the weekly snapshot.
+- **RPC functions.** The browser calls server functions directly to save a deal, submit a call and change a quota.
+- **Migrations.** SQL files define the tables and the sample team, and the build applies each file.
 
-```powershell
-irm "https://elements.dev/install.ps1?create=commitvane&scaffold=demo-commitvane" | iex
-```
-
-If Elements is already installed:
-
-```bash
-elements create commitvane -scaffold=elementscode/demo-commitvane
-cd commitvane
-elements start
-```
-
-### VS Code
-
-**1. Install Elements.** In VS Code, choose Terminal › New Terminal from the menu, paste the command for your system and press Enter.
-
-macOS and Linux:
-
-```bash
-curl -fsSL https://elements.dev/install | sh
-```
-
-Windows:
-
-```powershell
-irm https://elements.dev/install.ps1 | iex
-```
-
-**2. Create your copy of this app.** Still in VS Code, open the command palette (Shift+Command+P on a Mac, Ctrl+Shift+P on Windows and Linux), type `new app`, select **Elements: New App** and press Enter. Paste this into the name box and press Enter:
-
-```text
-commitvane -scaffold=elementscode/demo-commitvane
-```
-
-Your copy of this app opens in VS Code with a terminal and Claude Code on the left.
-
-**3. Start your app.** Paste this into that VS Code terminal and press Enter:
-
-```bash
-elements start
-```
-
-Your app opens in VS Code's browser.
-
-The [getting started guide](https://elements.dev/start) shows each step with screenshots. Need help? Write to hello@elements.dev.
-
-## How it's built
-
-Commitvane needed rep and manager accounts, a dashboard that moves as reps edit deals and submit calls, charts drawn from live numbers, and a weekly snapshot job. Each of those is a part of Elements, so the agent spent its 17 minutes on the forecast math itself.
-
-- **A live manager dashboard.** Deal edits and weekly calls notify a channel, and the manager's dashboard re-reads its numbers, so tiles, the call-versus-deals table and charts update within a second of a rep's change.
-
-- **Charts that redraw.** Each chart mounts when its canvas appears on the page and redraws when the numbers change. The charting package came in with `elements install`.
-
-- **Edits as function calls.** Reps update deals and submit weekly calls, and managers set quotas and stage probabilities, through `@rpc` functions called straight from the page. Marking a deal closed moves it to closed won in the same update.
-
-- **A weekly snapshot job.** A one-line cron schedule runs a job every Monday at 7am that records each rep's numbers for the week, so the week-over-week chart has history.
-
-- **Forecast math in SQL.** One query sums closed, commit, best case and pipeline per rep and weights each deal by its stage probability. Reps and managers each sign in to their own pages.
-
-- **Data from SQL files.** Migrations define the schema and seed two managers, eight reps with quotas, sixty deals, and eight weeks of snapshots and calls. The project server applied each one as soon as it was saved.
-
-## Why Elements
-
-Elements is an integrated full-stack app framework and a project server. The project server checks the agent's work as it builds: it type-checks the server and browser code, analyzes the program, applies migrations and runs the tests, then reports the results to the agent. A security mistake, such as calling a server-only function from the browser, is a compile error. The agent reads the report and fixes its own mistakes before it tells you a feature is done. The same checks run on every feature you ask for next.
+The build server checks the agent's work as the agent builds: it type checks the server and browser code, applies migrations and reports each error to the agent. A security mistake, such as calling a server-only function from the browser, is a compile error. The agent reads the report and fixes its own mistakes before it tells you a feature is done. The same checks run on every feature you ask for next.

@@ -107,7 +107,7 @@ function dealsBestCase(r: RepNumbers): number {
   private state: DashState = { data: initial, quarter: initial.quarter, live: { repId: "", at: 0 } },
 ) oninit={() => changes.on("notify", (change) => onChange(state, change))}>
   <head>
-    <title>Dashboard · commitvane</title>
+    <title>Dashboard · Sales Forecasting</title>
     <meta name="description" content="Team forecast for the quarter">
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>

@@ -1,0 +1,71 @@
+{
+  "base": "http://localhost:4115",
+  "out": "/Users/cmather/elements/projects/demos/_shots/sales-forecasting",
+  "debugPort": 9415,
+  "steps": [
+    {
+      "goto": "/signin"
+    },
+    {
+      "type": "input[name=email]",
+      "text": "dana.whitfield@commitvane.test"
+    },
+    {
+      "type": "input[name=password]",
+      "text": "forecast"
+    },
+    {
+      "click": "button[type=submit]"
+    },
+    {
+      "wait": 2500
+    },
+    {
+      "goto": "/dashboard",
+      "settle": 2500
+    },
+    {
+      "shot": "dashboard"
+    },
+    {
+      "shot": "calls",
+      "scrollY": 1170
+    },
+    {
+      "shot": "by-rep",
+      "scrollY": 1740
+    },
+    {
+      "eval": "[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='Sign out').click()",
+      "settle": 2000
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "goto": "/signin",
+      "settle": 1500
+    },
+    {
+      "type": "input[name=email]",
+      "text": "priya.raman@commitvane.test"
+    },
+    {
+      "type": "input[name=password]",
+      "text": "forecast"
+    },
+    {
+      "click": "button[type=submit]"
+    },
+    {
+      "wait": 2500
+    },
+    {
+      "goto": "/deals",
+      "settle": 2500
+    },
+    {
+      "shot": "my-forecast"
+    }
+  ]
+}

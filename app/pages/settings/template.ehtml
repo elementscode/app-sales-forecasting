@@ -43,7 +43,7 @@ function totalQuota(rows: QuotaRow[]): number {
   private picked: { quarter: string } = { quarter: initial.quarter },
 )>
   <head>
-    <title>Quotas &amp; stages · commitvane</title>
+    <title>Quotas & stages · Sales Forecasting</title>
     <meta name="description" content="Quotas per rep and stage probabilities">
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>

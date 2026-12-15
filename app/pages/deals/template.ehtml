@@ -86,7 +86,7 @@ function flagFor(deal: Deal, quarterEnd: string): string {
   private call: CallState = callDefaults(initial),
 )>
   <head>
-    <title>My forecast · commitvane</title>
+    <title>My forecast · Sales Forecasting</title>
     <meta name="description" content="Your deals and weekly call">
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>
