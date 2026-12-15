@@ -1,14 +1,13 @@
 {
-  "base": "http://localhost:4115",
-  "out": "/Users/cmather/elements/projects/demos/_shots/sales-forecasting",
-  "debugPort": 9415,
+  "base": "http://localhost:4000",
+  "out": ".github/screens",
   "steps": [
     {
       "goto": "/signin"
     },
     {
       "type": "input[name=email]",
-      "text": "dana.whitfield@commitvane.test"
+      "text": "dana.whitfield@example.com"
     },
     {
       "type": "input[name=password]",
@@ -48,7 +47,7 @@
     },
     {
       "type": "input[name=email]",
-      "text": "priya.raman@commitvane.test"
+      "text": "priya.raman@example.com"
     },
     {
       "type": "input[name=password]",
